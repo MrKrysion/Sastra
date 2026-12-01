@@ -28,6 +28,7 @@
 		"music": "Musik",
 		"sound": "Efek suara",
 		"voice": "Suara karakter",
+		"video": "Video",
 		"muted": "Dibisukan",
 		"mute": "Bisukan",
 		"unmute": "Bunyikan",
@@ -59,7 +60,8 @@
 	"log": {
 		"title": "Riwayat dialog",
 		"chosen": "Pilihanmu:",
-		"answered": "Jawabanmu:"
+		"answered": "Jawabanmu:",
+		"playVoice": "Putar suara"
 	},
 	"input": {
 		"confirm": "OK"
@@ -119,8 +121,7 @@
 		"character": "Karakter",
 		"character1": "Karakter 1",
 		"character2": "Karakter 2",
-		"storyImage": "Gambar cerita",
-		"titleImage": "Gambar judul",
+		"image": "Gambar",
 		"gameLogo": "Logo game"
 	}
 }

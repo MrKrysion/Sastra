@@ -28,6 +28,7 @@
 		"music": "音乐",
 		"sound": "音效",
 		"voice": "语音",
+		"video": "视频",
 		"muted": "已静音",
 		"mute": "静音",
 		"unmute": "取消静音",
@@ -59,7 +60,8 @@
 	"log": {
 		"title": "对话记录",
 		"chosen": "您的选择：",
-		"answered": "您的回答："
+		"answered": "您的回答：",
+		"playVoice": "播放语音"
 	},
 	"input": {
 		"confirm": "确定"
@@ -119,8 +121,7 @@
 		"character": "角色",
 		"character1": "角色 1",
 		"character2": "角色 2",
-		"storyImage": "故事插图",
-		"titleImage": "标题图片",
+		"image": "图片",
 		"gameLogo": "游戏标志"
 	}
 }

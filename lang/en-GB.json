@@ -28,6 +28,7 @@
 		"music": "Music",
 		"sound": "Sound effects",
 		"voice": "Voice",
+		"video": "Video",
 		"muted": "Muted",
 		"mute": "Mute",
 		"unmute": "Unmute",
@@ -59,7 +60,8 @@
 	"log": {
 		"title": "Dialogue log",
 		"chosen": "You chose:",
-		"answered": "You answered:"
+		"answered": "You answered:",
+		"playVoice": "Play voice"
 	},
 	"input": {
 		"confirm": "OK"
@@ -119,8 +121,7 @@
 		"character": "Character",
 		"character1": "Character 1",
 		"character2": "Character 2",
-		"storyImage": "Story image",
-		"titleImage": "Title image",
+		"image": "Image",
 		"gameLogo": "Logo"
 	}
 }

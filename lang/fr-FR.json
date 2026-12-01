@@ -28,6 +28,7 @@
 		"music": "Musique",
 		"sound": "Effets sonores",
 		"voice": "Voix",
+		"video": "Vidéos",
 		"muted": "Son coupé",
 		"mute": "Couper le son",
 		"unmute": "Réactiver le son",
@@ -59,7 +60,8 @@
 	"log": {
 		"title": "Historique des dialogues",
 		"chosen": "Votre choix :",
-		"answered": "Votre réponse :"
+		"answered": "Votre réponse :",
+		"playVoice": "Réécouter la réplique"
 	},
 	"input": {
 		"confirm": "Valider"
@@ -119,8 +121,7 @@
 		"character": "Personnage",
 		"character1": "Personnage 1",
 		"character2": "Personnage 2",
-		"storyImage": "Image de l'histoire",
-		"titleImage": "Image de titre",
+		"image": "Image",
 		"gameLogo": "Logo du jeu"
 	}
 }

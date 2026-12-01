@@ -28,6 +28,7 @@
 		"music": "Muziek",
 		"sound": "Geluidseffecten",
 		"voice": "Stemmen",
+		"video": "Video's",
 		"muted": "Geluid uit",
 		"mute": "Geluid uitzetten",
 		"unmute": "Geluid aanzetten",
@@ -59,7 +60,8 @@
 	"log": {
 		"title": "Eerdere dialogen",
 		"chosen": "Jouw keuze:",
-		"answered": "Jouw antwoord:"
+		"answered": "Jouw antwoord:",
+		"playVoice": "Stem afspelen"
 	},
 	"input": {
 		"confirm": "OK"
@@ -119,8 +121,7 @@
 		"character": "Personage",
 		"character1": "Personage 1",
 		"character2": "Personage 2",
-		"storyImage": "Verhaalafbeelding",
-		"titleImage": "Titelafbeelding",
+		"image": "Afbeelding",
 		"gameLogo": "Gamelogo"
 	}
 }
