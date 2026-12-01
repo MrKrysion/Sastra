@@ -12,6 +12,11 @@ SASTRA LOGO - COPYRIGHT AND TRADEMARK
 Copyright (c) 2026 Ken "Krysion" Nisaka. All rights reserved. The Sastra name
 and logo are trademarks of Ken "Krysion" Nisaka.
 
+The "Made with Sastra" mark in index.html is part of the engine and is covered
+by LICENSE.txt. Skins may restyle the pill it sits in, or hide it, but the logo
+itself may only be shown with its symbol in pink (#FF006E) or in the same colour
+as its wordmark, and its wordmark in black or white.
+
 You may, without asking:
 
   - Keep these files in your game, exactly as they come in the template, or
