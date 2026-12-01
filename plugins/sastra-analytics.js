@@ -117,26 +117,56 @@ You should have received a copy of the GNU General Public License along with thi
 		track('idle_timeout', { idle_seconds: Math.round(inactive / 1000) });
 	}, TICK);
 
-	const handle = ({ event, params = {} }) => {
-		if (!event) return;
-
-		if (event === 'chapter_started') timer.load(params.chapter_id);
-
-		if (event === 'chapter_completed') {
+	// The engine's happenings, each turned into the Google Analytics events this plugin
+	// has always sent, with the same names and fields.
+	let chapter = null;
+	const state = (on, yes, no) => (on ? yes : no);
+	const settings = {
+		fullscreen: ({ value }) => track('feature_fullscreen', { state: state(value, 'entered', 'exited') }),
+		mute: ({ value, volume }) => track('feature_audio', { state: state(value, 'muted', 'unmuted'), volume }),
+		volume: ({ value, previous }) => track('volume_adjusted', { old_level: previous, new_level: value }),
+		typewriter: ({ value }) => track('feature_typewriter', { state: state(value, 'enabled', 'disabled') }),
+		autoplay: ({ value }) => track('feature_autoplay', { state: state(value, 'enabled', 'disabled') }),
+		language: ({ value }) => track('feature_language', { language: value })
+	};
+	const happenings = {
+		chapter: ({ file, name }) => {
+			chapter = file;
+			timer.load(file);
+			track('chapter_started', { chapter_id: file, chapter_name: name });
+		},
+		start: ({ type, index }) => {
+			track('game_started', { type });
+			if (type === 'continue') track('chapter_resumed', { scene_index: index });
+			if (type === 'restart') track('chapter_restarted', { trigger: 'start_gate' });
+		},
+		restart: ({ trigger }) => track('chapter_restarted', { trigger }),
+		choice: ({ label, text }) => track('choice_made', { chapter_id: chapter, label: label ?? '', option: text }),
+		checkpoint: ({ id, name, first, replay }) => { if (first && !replay) track('checkpoint_reached', { checkpoint_id: id, checkpoint_name: name }); },
+		jump: ({ id }) => track('checkpoint_jump', { checkpoint_id: id }),
+		finish: ({ ending, next }) => track('game_completed', { chapter_id: chapter, ...(ending && { ending }), ...(next && { next }) }),
+		end: () => {
 			const seconds = Math.round(timer.total() / 1000);
 			timer.clear();
-			track('chapter_completed', { ...params, time_spent: seconds });
-			return;
-		}
-
-		if (event === 'credits_open') { creditsStart = Date.now(); return; }
-		if (event === 'credits_close') {
-			if (creditsStart != null) track('credits_viewed', { time_spent: Math.round((Date.now() - creditsStart) / 1000) });
-			creditsStart = null;
-			return;
-		}
-
-		track(event, params);
+			track('chapter_completed', { chapter_id: chapter, time_spent: seconds });
+		},
+		modal: ({ name, open, index }) => {
+			if (name === 'credits') {
+				if (open) creditsStart = Date.now();
+				else if (creditsStart != null) track('credits_viewed', { time_spent: Math.round((Date.now() - creditsStart) / 1000) });
+				if (!open) creditsStart = null;
+			} else if (open && name === 'log') track('feature_log_opened');
+			else if (open && name === 'pause') track('pause_menu_opened', { chapter_id: chapter, scene_index: index });
+		},
+		setting: (payload) => settings[payload.name]?.(payload),
+		share: ({ copied }) => track('action_share', { result: state(copied, 'copied', 'failed') }),
+		reset: ({ checkpoints }) => {
+			track('action_progress_reset');
+			track('progress_wiped', { checkpoints_unlocked: checkpoints });
+		},
+		pause: ({ paused, device }) => { if (paused) track('orientation_blocked', { device: device === 'phone' ? 'mobile' : device }); },
+		error: ({ kind, message }) => track('error_script', { kind, message: String(message).slice(0, 300) }),
+		network: ({ failed, files }) => track(failed ? 'error_network' : 'asset_retry_success', { assets: files.join(', ') })
 	};
 
 	const STYLE = `
@@ -230,11 +260,11 @@ You should have received a copy of the GNU General Public License along with thi
 	SASTRA.plugin({
 		name: 'analytics',
 		title: 'Google Analytics',
-		version: '2.0.2',
+		version: '2.1.0',
 		description: 'See how players find and play your game, with Google Analytics.',
 		author: 'Ken Nisaka',
 		url: 'https://www.sastra.dev/docs/analytics',
-		requires: '2.0',
+		requires: '2.2',
 		setup(api) {
 			overlay = api.overlay();
 			measurementId = typeof api.config.analytics_id === 'string' ? api.config.analytics_id.trim() : '';
@@ -244,7 +274,7 @@ You should have received a copy of the GNU General Public License along with thi
 			else if (consent == null) ui.showBanner();
 		},
 		on: {
-			analytics: handle,
+			...happenings,
 			cookies: () => { if (measurementId) ui.openModal(); }
 		}
 	});
