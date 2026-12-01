@@ -17,6 +17,11 @@ is GPL like the rest of the code: you may modify or remove it. The trademark
 still applies to the name and logo, so a modified engine must not present
 itself as the official Sastra.
 
+Skins may restyle the pill the mark sits in (its background, shape, size,
+border, and the "Made with" label), or hide it. The logo itself may only be
+shown with its symbol in pink (#FF006E) or in the same colour as its wordmark,
+and its wordmark in black or white.
+
 You may, without asking:
 
   - Keep these files in your game, exactly as they come in the template, or

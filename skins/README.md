@@ -50,6 +50,7 @@ Sastra ignores this file; tools such as Sastra Studio and the Extras page read i
 - Use the variables, classes, and markers in the guide, and nothing else from the engine's internals. A skin that sticks to them keeps working when Sastra updates.
 - Set your defaults on the eight theme colours and build the rest from them, so `theme:` recolours the skin. A writer's theme colours win over a skin's.
 - Stay readable with `screenDim: false`, using `.full-screen-overlay--no-dim`.
+- Restyle the Made with Sastra pill freely, or hide it, but colour its logo only with `--made-with-logo` (`pink` or `mono`) and `--made-with-wordmark` (`black` or `white`). The logo is a trademark (see `ASSETS-LICENSE.txt`).
 - Describe every colour and setting in `README.md`, with a table and an example.
 - Check it on the chapter menu, the start screen, dialogue (single, multi, narration, conversation), the pause menu with a few checkpoints, the log, an end screen, and a phone held sideways.
 - Fonts and images need a licence that lets people use and redistribute them with their game. Say where they came from in `LICENSE.txt`.
@@ -57,6 +58,6 @@ Sastra ignores this file; tools such as Sastra Studio and the Extras page read i
 
 ## Testing one
 
-Copy the folder to `Project/skins/<name>/`, add `skin: skins/<name>/` to `Project/config.yaml`, and serve `Project/` over `http://`. Remove both again when you're done.
+Copy the folder into a game's `skins/` folder, add `skin: skins/<name>/` to its `config.yaml`, and open the game over `http://`, as in [Testing](https://www.sastra.dev/docs/testing).
 
-Skins are under the same licence as the engine (see `LICENSE.txt` in the repository root), except the `preview.webp` pictures, which are all rights reserved because they show Sastra's sample characters. They are only here to show what each skin looks like, and the download ZIPs leave them out. The [Extras page](https://www.sastra.dev/extras) reads them live from this repository: `Tools/publish.py` writes `skins/index.json` from the folders, and the page builds each ZIP in the browser. So a new skin appears once `Repo/` is pushed, with no website deploy.
+Skins are under the same licence as the engine (see `LICENSE` in the repository root), except the `preview.webp` pictures, which are all rights reserved because they show Sastra's sample characters. They are only here to show what each skin looks like, and the download ZIPs leave them out. The [Extras page](https://www.sastra.dev/extras) lists the skins in this repository, from `skins/index.json`, and builds each ZIP in the browser.

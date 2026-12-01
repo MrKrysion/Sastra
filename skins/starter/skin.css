@@ -19,7 +19,16 @@
 
 	/* The writer's theme colours (accent, text, pageBackground, ...) win over these, so
 	   leave --color-* alone unless the skin is only for your own game. */
+
+	/* The logo in the Made with Sastra pill (Sastra 2.2 and later). These are its only
+	   colours: the S pink or mono (the same colour as the word), the word black or white. */
+	/* --made-with-logo: pink; */
+	/* --made-with-wordmark: black; */
 }
+
+/* The Made with Sastra pill in the menu corner: change anything else about it. */
+/* .powered-link { background: #fff; border-radius: 999px; } */
+/* .powered-by-pill { color: #666; } */
 
 /* Dialogue */
 /* .dialogue-content { } */
